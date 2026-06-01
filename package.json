@@ -1,0 +1,20 @@
+{
+  "name": "zyra-action-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Counselor Student Action Center full-stack assessment.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace apps/backend\" \"npm run dev --workspace apps/frontend\"",
+    "build": "npm run build --workspace apps/backend && npm run build --workspace apps/frontend",
+    "typecheck": "npm run typecheck --workspace apps/backend && npm run typecheck --workspace apps/frontend",
+    "test": "npm run test --workspace apps/backend",
+    "start": "npm run start --workspace apps/backend"
+  },
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
