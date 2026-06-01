@@ -171,19 +171,3 @@ The frontend treats the backend as the source of truth. TanStack React Query han
 The UI is organized around the counselor workflow: first the student summary and focused action counts, then task status updates, unread notifications, and the most important urgency signals. The page intentionally avoids overloading new users with unnecessary details while keeping task updates one click away.
 
 The visual system is implemented in `apps/frontend/src/styles.css` with a restrained teal/neutral palette, responsive grids, reusable component classes, smooth scrolling, hover/active states, loading skeletons, and mobile breakpoints.
-
-## Submission Checklist
-
-- Exact mock data is included in the project under `apps/backend/src/data/zyra-mock-data.ts`.
-- Backend exposes `GET /students/:id/action-center` for the aggregated counselor view.
-- Backend exposes `PATCH /tasks/:taskId/status` for task status updates with validation.
-- Frontend handles loading, error, empty, and mutation states.
-- Frontend is responsive and uses a simplified, welcoming, interactive theme.
-- Backend tests cover aggregation, missing students, and task status validation.
-- `npm run typecheck`, `npm run test`, and `npm run build` should pass before pushing.
-
-## Tradeoffs
-
-- The mock data is in-memory, so task status changes reset when the backend restarts.
-- The assessment mentions MongoDB and Elasticsearch in the broader role description, but the core task asks for exact mock data. This implementation keeps persistence intentionally simple and focused on the required feature.
-- Dates are evaluated against `2026-06-01` so the overdue and urgency behavior remains deterministic during review.
