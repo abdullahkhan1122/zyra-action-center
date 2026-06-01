@@ -6,8 +6,9 @@ import { tasksRouter } from "./routes/tasks.js";
 
 export function createApp() {
   const app = express();
+  const clientOrigin = (process.env.CLIENT_ORIGIN ?? "http://localhost:5173").replace(/\/+$/, "");
 
-  app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? "http://localhost:5173" }));
+  app.use(cors({ origin: clientOrigin }));
   app.use(express.json());
 
   app.use((request, response, next) => {
