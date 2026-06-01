@@ -496,6 +496,54 @@ p {
   color: var(--red);
 }
 
+.priority-pill {
+  gap: 6px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.priority-pill::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.72;
+  content: "";
+}
+
+.priority-low {
+  color: var(--muted);
+}
+
+.priority-medium {
+  color: var(--amber);
+}
+
+.priority-high,
+.priority-urgent {
+  color: var(--red);
+}
+
+.overdue {
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.overdue::before {
+  content: "·";
+  margin-right: 7px;
+  color: var(--faint);
+}
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

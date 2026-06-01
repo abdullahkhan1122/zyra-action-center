@@ -17,73 +17,6 @@ export function TaskList({
   isUpdating: boolean;
   onStatusChange: (taskId: string, status: TaskStatus) => void;
 }) {
-  const getPriorityIcon = (priority: Task["priority"]) => {
-    switch (priority) {
-      case "urgent":
-        return (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            style={{ width: "12px", height: "12px", marginRight: "4px" }}
-          >
-            <path
-              fillRule="evenodd"
-              d="M13.5 4.938a7 7 0 11-9.006 1.737c.2-.026.39-.152.484-.33a3.001 3.001 0 015.658-.775.5.5 0 00.672.223.5.5 0 00.223-.672A5.001 5.001 0 0013.5 4.938z"
-              clipRule="evenodd"
-            />
-            <path d="M12.73 11.23a.75.75 0 00-1.16-.76l-1.07 1.07a1 1 0 01-1.42 0l-1.07-1.07a.75.75 0 10-1.06 1.06l1.07 1.07a2.5 2.5 0 003.54 0l1.07-1.07z" />
-          </svg>
-        );
-      case "high":
-        return (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            style={{ width: "12px", height: "12px", marginRight: "4px" }}
-          >
-            <path
-              fillRule="evenodd"
-              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
-              clipRule="evenodd"
-            />
-          </svg>
-        );
-      case "medium":
-        return (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            style={{ width: "12px", height: "12px", marginRight: "4px" }}
-          >
-            <path
-              fillRule="evenodd"
-              d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
-              clipRule="evenodd"
-            />
-          </svg>
-        );
-      case "low":
-      default:
-        return (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            style={{ width: "12px", height: "12px", marginRight: "4px" }}
-          >
-            <path
-              fillRule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-              clipRule="evenodd"
-            />
-          </svg>
-        );
-    }
-  };
-
   return (
     <div className="task-list">
       {tasks.map((task) => {
@@ -96,10 +29,10 @@ export function TaskList({
               <div className="task-title-row">
                 <h3>{task.title}</h3>
                 <span className={`priority-pill priority-${task.priority}`}>
-                  {getPriorityIcon(task.priority)}
                   {task.priority}
                 </span>
               </div>
+              <p>{task.description}</p>
               <div className="task-meta">
                 <span>
                   <svg
@@ -118,23 +51,7 @@ export function TaskList({
                   </svg>
                   Due {formatDate(task.dueDate)}
                 </span>
-                {isOverdue ? (
-                  <span className="overdue">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      style={{ width: "12px", height: "12px", marginRight: "4px" }}
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    Overdue
-                  </span>
-                ) : null}
+                {isOverdue ? <span className="overdue">Overdue</span> : null}
               </div>
             </div>
             <label className="status-control">
