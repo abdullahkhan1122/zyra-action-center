@@ -56,7 +56,7 @@ export function TaskList({
             </div>
             <label className="status-control">
               <span>Status</span>
-              <div style={{ position: "relative" }}>
+              <div className="status-field">
                 <select
                   value={task.status}
                   disabled={isCurrentTaskUpdating}
@@ -69,20 +69,7 @@ export function TaskList({
                   ))}
                 </select>
                 {isCurrentTaskUpdating ? (
-                  <div
-                    style={{
-                      position: "absolute",
-                      right: "34px",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      width: "12px",
-                      height: "12px",
-                      border: "2px solid rgba(0,0,0,0.1)",
-                      borderTopColor: "var(--indigo-600)",
-                      borderRadius: "50%",
-                      animation: "spin 0.6s linear infinite",
-                    }}
-                  />
+                  <span className="status-spinner" />
                 ) : null}
               </div>
             </label>
