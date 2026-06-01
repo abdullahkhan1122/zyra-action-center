@@ -187,3 +187,56 @@ The visual system is implemented in `apps/frontend/src/styles.css` with a restra
 - The mock data is in-memory, so task status changes reset when the backend restarts.
 - The assessment mentions MongoDB and Elasticsearch in the broader role description, but the core task asks for exact mock data. This implementation keeps persistence intentionally simple and focused on the required feature.
 - Dates are evaluated against `2026-06-01` so the overdue and urgency behavior remains deterministic during review.
+
+## Task 2 (Bonus): Production Readiness
+
+### Quality and Reliability Improvements
+
+- Added backend request logging middleware that logs method, URL, status code, latency, and request ID.
+- Added request ID propagation:
+  - Reads `x-request-id` if provided by caller.
+  - Generates a UUID when missing.
+  - Returns `x-request-id` in response headers.
+- Added centralized backend error handling middleware:
+  - 404 responses include `requestId`.
+  - 500 responses include a stable error shape and `requestId`.
+- Refactored server bootstrap to use `createApp()` for better testability and clean integration testing.
+
+### Performance Decisions and Tradeoffs
+
+- Kept request logging synchronous to ensure every request has an audit trail in development and assessment environments.
+- Used lightweight structured log strings instead of heavier logging frameworks to avoid extra runtime overhead and keep setup simple.
+- Measured per-request latency using `process.hrtime.bigint()` for high-resolution timing with minimal cost.
+- Preserved React Query cache invalidation strategy after task updates as the safest correctness-first approach for a small feature.
+  - Tradeoff: invalidating and refetching is slightly more expensive than optimistic cache mutation, but reduces stale-state risk.
+
+### Added Tests
+
+- Backend integration test:
+  - `apps/backend/src/app.integration.test.ts`
+  - Verifies API response correctness and request ID behavior.
+- Frontend test:
+  - `apps/frontend/src/components/TaskList.test.tsx`
+  - Verifies task rendering and status-change callback wiring.
+
+### Test Run Log (Evidence)
+
+Example local run:
+
+```bash
+npm run test
+```
+
+Expected outcome:
+
+- Backend Vitest suite passes (unit + integration tests).
+- Frontend Vitest suite passes (component test).
+
+Submission evidence file included in repo: `TEST_RUN_LOG.md`.
+You can also use CI logs from your GitHub Actions run as submission evidence for Task 2.
+
+Optional screenshot evidence path:
+
+- `docs/task2-test-run.png`
+
+![Task 2 Test Run](docs/task2-test-run.png)

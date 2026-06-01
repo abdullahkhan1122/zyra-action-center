@@ -12,10 +12,10 @@ export function UnreadMessages({ messages, unreadCount }: { messages: Message[];
   const getAvatarGradient = (name: string) => {
     const hash = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
     const gradients = [
-      "linear-gradient(135deg, #245b55 0%, #2f6f68 100%)",
-      "linear-gradient(135deg, #315f59 0%, #4f837a 100%)",
-      "linear-gradient(135deg, #2f5954 0%, #3f756e 100%)",
-      "linear-gradient(135deg, #426a64 0%, #5f9288 100%)",
+      "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)",
+      "linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)",
+      "linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)",
+      "linear-gradient(135deg, #1e429f 0%, #60a5fa 100%)",
     ];
     return gradients[hash % gradients.length];
   };
@@ -41,9 +41,7 @@ export function UnreadMessages({ messages, unreadCount }: { messages: Message[];
             </svg>
             Inbox
           </p>
-          {/* <h2 id="messages-title">Inbox</h2> */}
         </div>
-        {/* <strong className="message-count">{unreadCount}</strong> */}
       </div>
 
       {messages.length > 0 ? (

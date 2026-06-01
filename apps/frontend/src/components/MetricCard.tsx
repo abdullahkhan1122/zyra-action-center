@@ -13,7 +13,6 @@ export function MetricCard({
   trendLabel: string;
   trendDirection: "up" | "down" | "flat";
 }) {
-  // Dynamically select an icon based on tone
   const getIcon = () => {
     switch (tone) {
       case "blue":

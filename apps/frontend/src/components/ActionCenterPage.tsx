@@ -197,8 +197,8 @@ function getMetricCharts(
       trendDirection: summary.openTasks > summary.completedTasks ? "up" : "flat",
     },
     overdue: {
-      trendLabel: summary.overdueTasks > 0 ? "-9.05%" : "Clear",
-      trendDirection: summary.overdueTasks > 0 ? "up" : "down",
+      trendLabel: summary.overdueTasks > 0 ? `${summary.overdueTasks} pending` : "Clear",
+      trendDirection: summary.overdueTasks > 0 ? "up" : "flat",
     },
     messages: {
       trendLabel: unreadCount > 0 ? "+14.8%" : "Clear",
